@@ -77,10 +77,11 @@ jobs:
             dist/Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip
           cp docs/BUILD-AND-INSTALL.md dist/INSTALL.md
           cp README.md dist/RELEASE-NOTES.md
-          shasum -a 256 dist/Beixiaoguo-iOS-16.1-v1.0.0.ipa \
-            dist/Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip \
-            dist/Beixiaoguo-iOS-Simulator-v1.0.0.app.zip \
-            dist/IPA-STATUS.txt dist/INSTALL.md dist/RELEASE-NOTES.md > dist/SHA256SUMS.txt
+          (cd dist && shasum -a 256 \
+            Beixiaoguo-iOS-16.1-v1.0.0.ipa \
+            Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip \
+            Beixiaoguo-iOS-Simulator-v1.0.0.app.zip \
+            IPA-STATUS.txt INSTALL.md RELEASE-NOTES.md > SHA256SUMS.txt)
           cat dist/IPA-STATUS.txt
           cat dist/SHA256SUMS.txt
 
