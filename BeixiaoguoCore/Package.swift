@@ -17,6 +17,7 @@ let package = Package(
         .testTarget(name: "BeixiaoguoCoreTests", dependencies: [
             "BeixiaoguoCore",
             .product(name: "Openhongguo", package: "openhongguo")
-        ])
+        ]),
+        .testTarget(name: "CENCTests", dependencies: ["CENC"])
     ]
 )

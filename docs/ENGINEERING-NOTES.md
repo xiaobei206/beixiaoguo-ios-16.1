@@ -6,6 +6,7 @@
 - 自有 `openhongguo` Swift Package 精确使用 Release v1.0.0；不跟随上游 main。
 - `CENC.swift` 与 `StreamLoader.swift` 来自同一所有者的现代版 `beixiaoguo-ios` 仓库。它们是单独的媒体传输/解密模块，不包含现代版的 SwiftUI、Observation 或导航架构。CENC 以 CommonCrypto AES-CTR 解密；StreamLoader 用 AVAssetResourceLoaderDelegate 提供 HTTP Range。
 - SwiftUI 页面与应用模型在本仓库独立实现，使用 Combine 和 iOS 16 API。
+- CENC 测试沿用自有现代参考仓库中的独立测试向量生成器，使用 CommonCrypto 加密作为独立 oracle，覆盖 senc、子样本、saio 与切片读取。
 
 ## 播放路径
 

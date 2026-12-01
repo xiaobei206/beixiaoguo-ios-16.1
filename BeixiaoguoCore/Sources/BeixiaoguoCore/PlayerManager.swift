@@ -174,7 +174,7 @@ public final class PlayerManager: ObservableObject {
 
             installObservers(for: item)
             if resumeAt > 0 {
-                avPlayer.seek(to: CMTime(seconds: resumeAt, preferredTimescale: 600))
+                await avPlayer.seek(to: CMTime(seconds: resumeAt, preferredTimescale: 600))
             }
             avPlayer.playImmediately(atRate: speed)
             saveProgress()

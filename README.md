@@ -10,7 +10,7 @@
 - 推荐、热搜建议、排行榜、新剧、搜索、剧集详情、多季/分集列表。
 - 本地收藏、观看历史、播放位置记录与详情页进度恢复。
 - AVPlayer 播放 progressive MP4 / HLS，支持倍速、可用画质切换、自动下一集和系统播放器控制。
-- progressive MP4 通过 AVAssetResourceLoader 处理 HTTP Range；CENC AES-CTR 解密使用自有 CENC 源码模块。
+- progressive MP4 通过 AVAssetResourceLoader 处理 HTTP Range；CENC AES-CTR 解密使用自有 CENC 源码模块，并移入整文件/分片/子样本/saio 解密测试。
 - 本机 JSON 持久化、图片 URLCache、深浅色外观、基本诊断信息复制。
 - 自定义应用图标由构建脚本生成。
 
