@@ -1,6 +1,17 @@
 import Foundation
 import Openhongguo
 
+
+// Public SDK model surface for the UI layer. The app imports only
+// BeixiaoguoCore; SDK details remain behind this adapter module.
+public typealias SeriesSummary = Openhongguo.SeriesSummary
+public typealias Series = Openhongguo.Series
+public typealias Episode = Openhongguo.Episode
+public typealias Album = Openhongguo.Album
+public typealias NewRelease = Openhongguo.NewRelease
+public typealias RankItem = Openhongguo.RankItem
+public typealias HotSearch = Openhongguo.HotSearch
+
 struct AppError: Error, LocalizedError {
     let message: String
     init(_ message: String) { self.message = message }
