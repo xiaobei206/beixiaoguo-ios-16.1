@@ -60,7 +60,6 @@ public struct ProgressSnapshot {
     }
 }
 
-/// Local data only; unreadable JSON never prevents application startup.
 final class LocalLibraryStore {
     private let directory: URL
 
@@ -69,11 +68,13 @@ final class LocalLibraryStore {
             for: .applicationSupportDirectory, in: .userDomainMask,
             appropriateFor: nil, create: true
         )) ?? FileManager.default.temporaryDirectory
-        directory = root.appendingPathComponent("Beixiaoguo", isDirectory: true)
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+
+        var location = root.appendingPathComponent("Beixiaoguo", isDirectory: true)
+        try? FileManager.default.createDirectory(at: location, withIntermediateDirectories: true)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
-        try? directory.setResourceValues(values)
+        try? location.setResourceValues(values)
+        directory = location
     }
 
     func load<T: Decodable>(_ type: T.Type, name: String) -> T? {

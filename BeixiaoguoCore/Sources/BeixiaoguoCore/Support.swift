@@ -13,7 +13,6 @@ func debugLog(_ message: @autoclosure () -> String) {
     #endif
 }
 
-/// The SDK documents ContentKey.key as a hexadecimal AES key.
 public func decodeHexKey(_ hex: String) throws -> [UInt8] {
     let value = hex.trimmingCharacters(in: .whitespacesAndNewlines)
     guard value.count > 0, value.count.isMultiple(of: 2) else {
@@ -37,7 +36,11 @@ public func decodeHexKey(_ hex: String) throws -> [UInt8] {
 }
 
 /// AVPlayer supports HLS and progressive MP4, not MPEG-DASH manifests.
-public func selectPreferredStream(_ streams: [Stream], preferredDefinition: String? = nil) -> Stream? {
+/// Qualify the SDK type to avoid Foundation.NSStream name ambiguity.
+public func selectPreferredStream(
+    _ streams: [Openhongguo.Stream],
+    preferredDefinition: String? = nil
+) -> Openhongguo.Stream? {
     let candidates = streams.filter {
         !$0.url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !$0.dash
     }
@@ -51,7 +54,7 @@ public func selectPreferredStream(_ streams: [Stream], preferredDefinition: Stri
     }
 }
 
-private func streamLines(_ stream: Stream) -> Int {
+private func streamLines(_ stream: Openhongguo.Stream) -> Int {
     let number = Int(stream.definition.prefix(while: { $0.isNumber })) ?? 0
     if number > 0 { return number }
     let shortSide = min(stream.width, stream.height)

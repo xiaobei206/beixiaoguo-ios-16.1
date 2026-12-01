@@ -16,16 +16,18 @@ final class CoreTests: XCTestCase {
     }
 
     func testSelectPreferredStreamChoosesBestProgressiveStream() {
-        let low = Stream(definition: "480p", bitrate: 500_000, url: "https://cdn.example/low.mp4")
-        let high = Stream(definition: "1080p", bitrate: 2_000_000, url: "https://cdn.example/high.mp4")
-        let dash = Stream(definition: "4K", bitrate: 8_000_000,
-                          url: "https://cdn.example/manifest.mpd", dash: true)
+        let low = Openhongguo.Stream(definition: "480p", bitrate: 500_000,
+                                     url: "https://cdn.example/low.mp4")
+        let high = Openhongguo.Stream(definition: "1080p", bitrate: 2_000_000,
+                                      url: "https://cdn.example/high.mp4")
+        let dash = Openhongguo.Stream(definition: "4K", bitrate: 8_000_000,
+                                      url: "https://cdn.example/manifest.mpd", dash: true)
         XCTAssertEqual(selectPreferredStream([low, high, dash])?.definition, "1080p")
     }
 
     func testPreferredDefinitionIsHonoured() {
-        let low = Stream(definition: "480p", url: "https://cdn.example/low.mp4")
-        let high = Stream(definition: "1080p", url: "https://cdn.example/high.mp4")
+        let low = Openhongguo.Stream(definition: "480p", url: "https://cdn.example/low.mp4")
+        let high = Openhongguo.Stream(definition: "1080p", url: "https://cdn.example/high.mp4")
         XCTAssertEqual(selectPreferredStream([low, high], preferredDefinition: "480p")?.definition, "480p")
     }
 }

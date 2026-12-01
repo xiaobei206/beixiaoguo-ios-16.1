@@ -90,7 +90,7 @@ jobs:
           retention-days: 14
 
   publish-release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'release:')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'publish-release')
     needs: test-and-build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -108,6 +108,6 @@ jobs:
         run: |
           VERSION="$(tr -d '[:space:]' < .release-version)"
           TAG="v$VERSION"
-          gh release create "$TAG" dist/* \
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
             --title "贝小果 iOS $TAG（最低 iOS 16.1）" \
             --notes "独立 iOS 16.1 首发版本。IPA 来自 iOS device Xcode Archive，ZIP/Payload、Bundle ID、显示名称、MinimumOSVersion 和 arm64 已由 CI 校验。当前包未由云端 Apple 证书签名，SideStore 需用用户自己的 Apple Account 重签。CI 结果不代表已在用户 iPhone 实机安装或播放验证。"

@@ -139,7 +139,8 @@ public final class PlayerManager: ObservableObject {
                 var key: [UInt8]?
                 if result.playback.protected || stream.protected {
                     guard let contentKey = result.contentKey else {
-                        throw result.contentKeyError ?? AppError("SDK 未能提供此加密分集的内容密钥")
+                        if let error = result.contentKeyError { throw error }
+                        throw AppError("SDK 未能提供此加密分集的内容密钥")
                     }
                     key = try decodeHexKey(contentKey.key)
                 }
