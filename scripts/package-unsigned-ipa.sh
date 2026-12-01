@@ -22,16 +22,20 @@ EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$INFO")
 
 [[ "$BUNDLE_ID" == "com.xiaobei206.beixiaoguo" ]] || { echo "Wrong bundle id: $BUNDLE_ID"; exit 1; }
 [[ "$DISPLAY_NAME" == "贝小果" ]] || { echo "Wrong display name: $DISPLAY_NAME"; exit 1; }
-[[ "$(printf '%s\n' "$MIN_OS" "16.1" | sort -V | tail -n1)" == "16.1" ]] || {
-  echo "MinimumOSVersion $MIN_OS exceeds 16.1"; exit 1;
-}
+python3 - "$MIN_OS" <<'PY'
+import sys
+parts = tuple(int(part) for part in sys.argv[1].split("."))
+parts = parts + (0,) * (3 - len(parts))
+if parts > (16, 1, 0):
+    raise SystemExit(f"MinimumOSVersion {sys.argv[1]} exceeds 16.1")
+PY
 [[ -f "$TMP/Payload/Beixiaoguo.app/$EXECUTABLE" ]] || { echo "Missing executable $EXECUTABLE"; exit 1; }
 ARCHS=$(lipo -archs "$TMP/Payload/Beixiaoguo.app/$EXECUTABLE")
 [[ " $ARCHS " == *" arm64 "* ]] || { echo "App executable lacks arm64: $ARCHS"; exit 1; }
 
 IPA="$OUTPUT_DIR/$IPA_NAME"
 rm -f "$IPA"
-(cd "$TMP" && /usr/bin/zip -qry "$IPA" Payload)
+/usr/bin/ditto -c -k --sequesterRsrc --keepParent "$TMP/Payload" "$IPA"
 unzip -t "$IPA"
 unzip -Z1 "$IPA" | grep -q '^Payload/Beixiaoguo.app/Info.plist$'
 unzip -Z1 "$IPA" | grep -q "^Payload/Beixiaoguo.app/$EXECUTABLE$"
