@@ -14,6 +14,10 @@
 - 本机 JSON 持久化、图片 URLCache、深浅色外观、基本诊断信息复制。
 - 自定义应用图标由构建脚本生成。
 
+## 开源许可
+
+播放器的 CENC 与 Range 加载模块保留现代参考项目的 MIT 版权及许可；正式 SDK 依赖遵守 openhongguo v1.0.0 的 Apache License 2.0。两份完整许可文本也随 App 资源打包，可在“我的 → 设置与诊断 → 开源许可”查看。
+
 ## 最低系统与 CI
 
 `project.yml` 明确设置 `IPHONEOS_DEPLOYMENT_TARGET = 16.1`。状态管理、底部导航和播放器均以 iOS 16.1 API 为基础。参阅 [构建及 SideStore 安装说明](docs/BUILD-AND-INSTALL.md)。

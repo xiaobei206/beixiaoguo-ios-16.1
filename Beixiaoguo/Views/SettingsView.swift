@@ -43,6 +43,9 @@ struct SettingsView: View {
                 LabeledContent("版本", value: "1.0.0")
                 LabeledContent("最低系统", value: "iOS 16.1")
                 LabeledContent("Bundle ID", value: "com.xiaobei206.beixiaoguo")
+                NavigationLink("开源许可") {
+                    LicensesView()
+                }
             }
         }
         .navigationTitle("设置与诊断")
