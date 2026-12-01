@@ -75,10 +75,12 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/Beixiaoguo.xcarchive" \
             dist/Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip
+          cp docs/BUILD-AND-INSTALL.md dist/INSTALL.md
+          cp README.md dist/RELEASE-NOTES.md
           shasum -a 256 dist/Beixiaoguo-iOS-16.1-v1.0.0.ipa \
             dist/Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip \
             dist/Beixiaoguo-iOS-Simulator-v1.0.0.app.zip \
-            dist/IPA-STATUS.txt > dist/SHA256SUMS.txt
+            dist/IPA-STATUS.txt dist/INSTALL.md dist/RELEASE-NOTES.md > dist/SHA256SUMS.txt
           cat dist/IPA-STATUS.txt
           cat dist/SHA256SUMS.txt
 
