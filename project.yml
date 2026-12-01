@@ -20,9 +20,6 @@ targets:
     sources:
       - path: Beixiaoguo
       - path: Assets.xcassets
-    resources:
-      - path: LICENSES/CENC-MIT.txt
-      - path: LICENSES/openhongguo-APACHE-2.0.txt
     dependencies:
       - package: BeixiaoguoCore
     settings:

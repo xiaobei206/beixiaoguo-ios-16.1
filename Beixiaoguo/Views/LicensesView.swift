@@ -5,10 +5,10 @@ struct LicensesView: View {
         List {
             Section {
                 NavigationLink("CENC / Range 加载器（MIT）") {
-                    LicenseTextView(title: "MIT License", resourceName: "CENC-MIT")
+                    LicenseTextView(title: "MIT License", content: LicenseContents.cencMIT)
                 }
                 NavigationLink("openhongguo SDK（Apache 2.0）") {
-                    LicenseTextView(title: "Apache License 2.0", resourceName: "openhongguo-APACHE-2.0")
+                    LicenseTextView(title: "Apache License 2.0", content: LicenseContents.openhongguoApache)
                 }
             } footer: {
                 Text("本页展示随贝小果 App 一起分发的完整许可文本。")
@@ -21,8 +21,7 @@ struct LicensesView: View {
 
 private struct LicenseTextView: View {
     let title: String
-    let resourceName: String
-    @State private var content = "正在读取许可文本…"
+    let content: String
 
     var body: some View {
         ScrollView {
@@ -34,13 +33,5 @@ private struct LicenseTextView: View {
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            guard let url = Bundle.main.url(forResource: resourceName, withExtension: "txt"),
-                  let text = try? String(contentsOf: url, encoding: .utf8) else {
-                content = "许可文件未能从 App 资源中读取。"
-                return
-            }
-            content = text
-        }
     }
 }
