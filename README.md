@@ -1,5 +1,25 @@
 # 贝小果 iOS 16.1
 
-A clean, independently maintained native SwiftUI application targeting **iOS 16.1**. This repository is separate from `beixiaoguo-ios`.
+独立维护的原生 SwiftUI iPhone 应用，最低部署版本固定为 **iOS 16.1**。本仓库与现代版 [beixiaoguo-ios](https://github.com/xiaobei206/beixiaoguo-ios) 独立开发，不复制现代项目的 iOS 18 / Observation UI 架构。
 
-The first implementation uses Combine (`ObservableObject` / `@StateObject`) and the official `xiaobei206/openhongguo` Swift package pinned to `1.0.0`. See [docs/BUILD-AND-INSTALL.md](docs/BUILD-AND-INSTALL.md) for build and SideStore instructions.
+## 首发实现
+
+- 五个原生入口：推荐、排行榜、新剧、我的、搜索。
+- Combine（`ObservableObject` / `@StateObject`）状态管理；iOS 16 原生 `TabView` 与 `NavigationStack`。
+- 自有 [openhongguo v1.0.0](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.0) 匿名 SDK，精确版本依赖，不要求登录。
+- 推荐、热搜建议、排行榜、新剧、搜索、剧集详情、多季/分集列表。
+- 本地收藏、观看历史、播放位置记录与详情页进度恢复。
+- AVPlayer 播放 progressive MP4 / HLS，支持倍速、可用画质切换、自动下一集和系统播放器控制。
+- progressive MP4 通过 AVAssetResourceLoader 处理 HTTP Range；CENC AES-CTR 解密使用自有 CENC 源码模块。
+- 本机 JSON 持久化、图片 URLCache、深浅色外观、基本诊断信息复制。
+- 自定义应用图标由构建脚本生成。
+
+## 最低系统与 CI
+
+`project.yml` 明确设置 `IPHONEOS_DEPLOYMENT_TARGET = 16.1`。状态管理、底部导航和播放器均以 iOS 16.1 API 为基础。参阅 [构建及 SideStore 安装说明](docs/BUILD-AND-INSTALL.md)。
+
+GitHub Actions 在 macOS runner 上执行兼容性静态门禁、解析 SDK、Swift 测试（包括开启真实匿名 SDK smoke test）、iOS Simulator 构建、iOS device Archive 和标准未签名 IPA 结构检查。无用户证书的云端构建不会伪造签名；SideStore 导入后的重新签名由用户 Apple Account 完成。
+
+## 明确未交付项
+
+首发播放器不支持 DASH manifest；弹幕、AirPlay 转发专用流媒体服务器、Android 版完整诊断与多集预加载策略尚未移植。CI 成功不等于 iPhone 13 Pro Max / iOS 16.1 实机安装和实际播放已经验证。
