@@ -3,7 +3,8 @@ set -euo pipefail
 
 ARCHIVE_PATH="${1:?usage: package-unsigned-ipa.sh path/to/App.xcarchive [output-dir]}"
 OUTPUT_DIR="${2:-dist}"
-IPA_NAME="Beixiaoguo-iOS-16.1-v1.0.0.ipa"
+VERSION="${3:-1.0.1}"
+IPA_NAME="Beixiaoguo-iOS-16.1-v${VERSION}.ipa"
 APP_PATH="$ARCHIVE_PATH/Products/Applications/Beixiaoguo.app"
 
 [[ -d "$APP_PATH" ]] || { echo "Missing device app in archive: $APP_PATH" >&2; exit 1; }
