@@ -34,3 +34,5 @@ GitHub Actions 在 macOS runner 上执行兼容性静态门禁、解析 SDK、Sw
 ## 明确未交付项
 
 首发播放器不支持 DASH manifest；弹幕、AirPlay 转发专用流媒体服务器、Android 版完整诊断与多集预加载策略尚未移植。CI 成功不等于 iPhone 13 Pro Max / iOS 16.1 实机安装和实际播放已经验证。
+
+- 2026-12-02 SDK v1.0.2 更新后的 iOS 静态门禁、Swift 测试、iOS 16.1 模拟器构建和设备归档已由 GitHub Actions run `46891213335` 全部通过；本提交触发最终 v1.0.1 Release 验证。
