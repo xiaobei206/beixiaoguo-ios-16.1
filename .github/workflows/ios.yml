@@ -41,7 +41,7 @@ jobs:
           xcodebuild -project Beixiaoguo.xcodeproj -scheme Beixiaoguo -showBuildSettings -json \
             | python3 scripts/check-xcode-settings.py
 
-      - name: Resolve SDK v1.0.0 and verify SwiftPM checksum
+      - name: Resolve SDK v1.0.2 and verify SwiftPM checksum
         run: xcodebuild -resolvePackageDependencies -project Beixiaoguo.xcodeproj -scheme Beixiaoguo
 
       - name: Unit tests and real anonymous SDK smoke test
@@ -51,6 +51,7 @@ jobs:
 
       - name: Build iOS Simulator product
         run: |
+          VERSION="$(tr -d '[:space:]' < .release-version)"
           xcodebuild -project Beixiaoguo.xcodeproj -scheme Beixiaoguo \
             -configuration Release \
             -destination 'generic/platform=iOS Simulator' \
@@ -59,10 +60,11 @@ jobs:
           mkdir -p dist
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/SimulatorDerivedData/Build/Products/Release-iphonesimulator/Beixiaoguo.app" \
-            dist/Beixiaoguo-iOS-Simulator-v1.0.0.app.zip
+            dist/Beixiaoguo-iOS-Simulator-v${VERSION}.app.zip
 
       - name: Archive iOS device product
         run: |
+          VERSION="$(tr -d '[:space:]' < .release-version)"
           xcodebuild -project Beixiaoguo.xcodeproj -scheme Beixiaoguo \
             -configuration Release \
             -destination 'generic/platform=iOS' \
@@ -71,16 +73,17 @@ jobs:
 
       - name: Package and verify standard SideStore IPA
         run: |
-          ./scripts/package-unsigned-ipa.sh "$RUNNER_TEMP/Beixiaoguo.xcarchive" dist
+          VERSION="$(tr -d '[:space:]' < .release-version)"
+          ./scripts/package-unsigned-ipa.sh "$RUNNER_TEMP/Beixiaoguo.xcarchive" dist "$VERSION"
           ditto -c -k --sequesterRsrc --keepParent \
             "$RUNNER_TEMP/Beixiaoguo.xcarchive" \
-            dist/Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip
+            dist/Beixiaoguo-iOS-16.1-v${VERSION}.xcarchive.zip
           cp docs/BUILD-AND-INSTALL.md dist/INSTALL.md
           cp README.md dist/RELEASE-NOTES.md
           (cd dist && shasum -a 256 \
-            Beixiaoguo-iOS-16.1-v1.0.0.ipa \
-            Beixiaoguo-iOS-16.1-v1.0.0.xcarchive.zip \
-            Beixiaoguo-iOS-Simulator-v1.0.0.app.zip \
+            Beixiaoguo-iOS-16.1-v${VERSION}.ipa \
+            Beixiaoguo-iOS-16.1-v${VERSION}.xcarchive.zip \
+            Beixiaoguo-iOS-Simulator-v${VERSION}.app.zip \
             IPA-STATUS.txt INSTALL.md RELEASE-NOTES.md > SHA256SUMS.txt)
           cat dist/IPA-STATUS.txt
           cat dist/SHA256SUMS.txt
@@ -117,4 +120,4 @@ jobs:
           fi
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
             --title "贝小果 iOS $TAG（最低 iOS 16.1）" \
-            --notes "独立 iOS 16.1 首发版本。IPA 来自 iOS device Xcode Archive，ZIP/Payload、Bundle ID、显示名称、MinimumOSVersion 和 arm64 已由 CI 校验。当前包未由云端 Apple 证书签名，SideStore 需用用户自己的 Apple Account 重签。CI 结果不代表已在用户 iPhone 实机安装或播放验证。"
+            --notes "iOS 16.1 维护版 v${VERSION}，升级自有 openhongguo v1.0.2。IPA 来自 iOS device Xcode Archive，ZIP/Payload、Bundle ID、显示名称、MinimumOSVersion 和 arm64 已由 CI 校验。当前包未由云端 Apple 证书签名，SideStore 需用用户自己的 Apple Account 重签。CI 结果不代表已在用户 iPhone 实机安装或播放验证。"
