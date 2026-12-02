@@ -1,12 +1,19 @@
 # 贝小果 iOS 16.1
 
+## v1.0.1 · 同步 openhongguo v1.0.2
+
+- SwiftPM 精确依赖升级至自有正式 SDK v1.0.2，并校验 Release XCFramework checksum。
+- 同步 V5 播放请求参数、剧集 content_type 和设备画像/签名请求头；保持 iOS 16.1 最低部署目标和现有 AVPlayer/Range/CENC 播放链路。
+- CI 版本、IPA、Simulator ZIP、Archive ZIP 和 SHA-256 文件名全部从 `.release-version` 读取，避免继续产出 v1.0.0 文件名。
+- SideStore IPA 仍为 CI 未签名包，需由 SideStore 用你的 Apple Account 重签；CI 不代表实机播放验收。
+
 独立维护的原生 SwiftUI iPhone 应用，最低部署版本固定为 **iOS 16.1**。本仓库与现代版 [beixiaoguo-ios](https://github.com/xiaobei206/beixiaoguo-ios) 独立开发，不复制现代项目的 iOS 18 / Observation UI 架构。
 
 ## 首发实现
 
 - 五个原生入口：推荐、排行榜、新剧、我的、搜索。
 - Combine（`ObservableObject` / `@StateObject`）状态管理；iOS 16 原生 `TabView` 与 `NavigationStack`。
-- 自有 [openhongguo v1.0.0](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.0) 匿名 SDK，精确版本依赖，不要求登录。
+- 自有 [openhongguo v1.0.2](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.2) 匿名 SDK，精确版本依赖，不要求登录。
 - 推荐、热搜建议、排行榜、新剧、搜索、剧集详情、多季/分集列表。
 - 本地收藏、观看历史、播放位置记录与详情页进度恢复。
 - AVPlayer 播放 progressive MP4 / HLS，支持倍速、可用画质切换、自动下一集和系统播放器控制。
@@ -16,7 +23,7 @@
 
 ## 开源许可
 
-播放器的 CENC 与 Range 加载模块保留现代参考项目的 MIT 版权及许可；正式 SDK 依赖遵守 openhongguo v1.0.0 的 Apache License 2.0。两份完整许可文本也随 App 资源打包，可在“我的 → 设置与诊断 → 开源许可”查看。
+播放器的 CENC 与 Range 加载模块保留现代参考项目的 MIT 版权及许可；正式 SDK 依赖遵守 openhongguo v1.0.2 的 Apache License 2.0。两份完整许可文本也随 App 资源打包，可在“我的 → 设置与诊断 → 开源许可”查看。
 
 ## 最低系统与 CI
 
