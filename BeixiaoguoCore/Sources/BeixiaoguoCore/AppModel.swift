@@ -142,6 +142,17 @@ public final class AppModel: ObservableObject {
         storage.save(history, name: "history.json")
     }
 
+    public func resetAnonymousDevice() async throws {
+        guard let client else { throw AppError(startupError ?? "SDK 尚未初始化") }
+        do {
+            try await client.resetDevice()
+            appendDiagnostic("手动更换匿名设备成功")
+        } catch {
+            appendDiagnostic("手动更换匿名设备失败：\(error.localizedDescription)")
+            throw error
+        }
+    }
+
     public func diagnosticReport() -> String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
@@ -150,7 +161,8 @@ public final class AppModel: ObservableObject {
             "系统：\(ProcessInfo.processInfo.operatingSystemVersionString)",
             "最低系统：iOS 16.1",
             "Bundle ID：com.xiaobei206.beixiaoguo",
-            "SDK：openhongguo 1.0.4（匿名设备）",
+            "SDK：openhongguo 1.0.5（匿名设备）",
+            "自动身份轮换：播放故障时按 SDK 策略；手动更换事件见最近事件",
             "收藏：\(favorites.count)，历史：\(history.count)",
             "启动状态：\(startupError ?? "正常")",
             "",
