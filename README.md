@@ -1,3 +1,11 @@
+## v1.0.4 · openhongguo v1.0.5 与手动匿名设备管理
+
+- SDK 精确依赖升级到自有正式 Release v1.0.5。
+- 设置与诊断页新增“更换匿名设备”；只更换本机匿名身份，不删除收藏、历史、播放进度和设置。
+- 注册失败时 SDK 会尝试恢复原匿名档案；页面显示成功/失败结果。
+- 保持 iOS 16.1 最低部署目标、AVPlayer、Range/CENC 和现有原生交互。
+- CI 构建通过不等于真实 iPhone 播放验收；SideStore IPA 仍需 Apple Account 重签。
+
 # 贝小果 iOS 16.1
 
 ## v1.0.3 · 同步 openhongguo v1.0.4
