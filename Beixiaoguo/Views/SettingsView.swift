@@ -20,7 +20,7 @@ struct SettingsView: View {
 
             Section("匿名与隐私") {
                 Label("无需注册账号", systemImage: "person.crop.circle.badge.checkmark")
-                Text("内容请求由 openhongguo v1.0.0 匿名 SDK 处理。匿名设备档案保存在本机 Application Support；收藏和观看历史仅保存在本机。")
+                Text("内容请求由 openhongguo v1.0.4 匿名 SDK 处理。匿名设备档案保存在本机 Application Support；收藏和观看历史仅保存在本机。")
                     .font(.footnote).foregroundColor(.secondary)
             }
 
@@ -40,7 +40,7 @@ struct SettingsView: View {
 
             Section("关于") {
                 LabeledContent("应用", value: "贝小果 iOS")
-                LabeledContent("版本", value: "1.0.0")
+                LabeledContent("版本", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "未知")
                 LabeledContent("最低系统", value: "iOS 16.1")
                 LabeledContent("Bundle ID", value: "com.xiaobei206.beixiaoguo")
                 NavigationLink("开源许可") {

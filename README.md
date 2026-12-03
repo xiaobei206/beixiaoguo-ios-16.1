@@ -1,8 +1,8 @@
 # 贝小果 iOS 16.1
 
-## v1.0.2 · 同步 openhongguo v1.0.3
+## v1.0.3 · 同步 openhongguo v1.0.4
 
-- SwiftPM 精确依赖升级到自有正式 SDK v1.0.3，并校验该版本 Release XCFramework checksum。
+- SwiftPM 精确依赖升级到自有正式 SDK v1.0.4，并校验该版本 Release XCFramework checksum。
 - 同步 SDK `fallback_api` 编码兼容回退，支持多种兼容编码候选请求并优先 H.264；ByteVC2/VVC-only 模型不再误报为有效画面。
 - 保持 iOS 16.1 最低部署目标、AVPlayer、Range/CENC、播放记录、收藏和现有原生交互。
 - CI 运行 SDK/业务测试、iOS 16.1 静态 API 门禁、模拟器构建、设备 Archive、未签名 SideStore IPA 结构和 SHA-256 检查。
@@ -10,7 +10,7 @@
 
 # 贝小果 iOS 16.1
 
-## v1.0.1 · 同步 openhongguo v1.0.2
+## v1.0.1 · 同步 openhongguo v1.0.4
 
 - SwiftPM 精确依赖升级至自有正式 SDK v1.0.2，并校验 Release XCFramework checksum。
 - 同步 V5 播放请求参数、剧集 content_type 和设备画像/签名请求头；保持 iOS 16.1 最低部署目标和现有 AVPlayer/Range/CENC 播放链路。
@@ -23,7 +23,7 @@
 
 - 五个原生入口：推荐、排行榜、新剧、我的、搜索。
 - Combine（`ObservableObject` / `@StateObject`）状态管理；iOS 16 原生 `TabView` 与 `NavigationStack`。
-- 自有 [openhongguo v1.0.2](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.2) 匿名 SDK，精确版本依赖，不要求登录。
+- 自有 [openhongguo v1.0.4](https://github.com/xiaobei206/openhongguo/releases/tag/v1.0.2) 匿名 SDK，精确版本依赖，不要求登录。
 - 推荐、热搜建议、排行榜、新剧、搜索、剧集详情、多季/分集列表。
 - 本地收藏、观看历史、播放位置记录与详情页进度恢复。
 - AVPlayer 播放 progressive MP4 / HLS，支持倍速、可用画质切换、自动下一集和系统播放器控制。
@@ -33,7 +33,7 @@
 
 ## 开源许可
 
-播放器的 CENC 与 Range 加载模块保留现代参考项目的 MIT 版权及许可；正式 SDK 依赖遵守 openhongguo v1.0.2 的 Apache License 2.0。两份完整许可文本也随 App 资源打包，可在“我的 → 设置与诊断 → 开源许可”查看。
+播放器的 CENC 与 Range 加载模块保留现代参考项目的 MIT 版权及许可；正式 SDK 依赖遵守 openhongguo v1.0.4 的 Apache License 2.0。两份完整许可文本也随 App 资源打包，可在“我的 → 设置与诊断 → 开源许可”查看。
 
 ## 最低系统与 CI
 

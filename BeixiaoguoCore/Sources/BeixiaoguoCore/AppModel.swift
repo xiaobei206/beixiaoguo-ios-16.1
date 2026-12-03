@@ -150,7 +150,7 @@ public final class AppModel: ObservableObject {
             "系统：\(ProcessInfo.processInfo.operatingSystemVersionString)",
             "最低系统：iOS 16.1",
             "Bundle ID：com.xiaobei206.beixiaoguo",
-            "SDK：openhongguo 1.0.0（匿名设备）",
+            "SDK：openhongguo 1.0.4（匿名设备）",
             "收藏：\(favorites.count)，历史：\(history.count)",
             "启动状态：\(startupError ?? "正常")",
             "",
