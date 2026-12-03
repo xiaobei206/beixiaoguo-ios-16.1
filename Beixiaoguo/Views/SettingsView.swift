@@ -6,6 +6,9 @@ struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @AppStorage("beixiaoguo.appearance") private var appearance = "system"
     @State private var copied = false
+    @State private var confirmReset = false
+    @State private var resetting = false
+    @State private var resetStatus: String?
 
     var body: some View {
         Form {
@@ -32,6 +35,15 @@ struct SettingsView: View {
                     Label(copied ? "诊断信息已复制" : "复制诊断信息",
                           systemImage: copied ? "checkmark" : "doc.on.doc")
                 }
+                Button {
+                    confirmReset = true
+                } label: {
+                    Label(resetting ? "正在更换匿名设备…" : "更换匿名设备", systemImage: "arrow.clockwise.circle")
+                }
+                .disabled(resetting || model.startupError != nil)
+                if let resetStatus {
+                    Text(resetStatus).font(.footnote).foregroundColor(.secondary)
+                }
                 Text(model.startupError ?? "SDK 初始化正常")
                     .font(.footnote).foregroundColor(.secondary)
                 Text("复制不会自动上传日志；请自行决定是否分享诊断内容。")
@@ -47,6 +59,27 @@ struct SettingsView: View {
                     LicensesView()
                 }
             }
+        }
+        .confirmationDialog(
+            "更换匿名设备？",
+            isPresented: $confirmReset,
+            titleVisibility: .visible
+        ) {
+            Button("确认更换", role: .destructive) {
+                Task {
+                    resetting = true
+                    defer { resetting = false }
+                    do {
+                        try await model.resetAnonymousDevice()
+                        resetStatus = "匿名设备更换成功。收藏、观看历史、播放进度和设置均已保留。"
+                    } catch {
+                        resetStatus = "更换失败，原匿名身份已保留：" + error.localizedDescription
+                    }
+                }
+            }
+            Button("取消", role: .cancel) {}
+        } message: {
+            Text("将重新注册一台匿名设备。不会删除收藏、观看历史、播放进度、缓存或设置；新身份不保证一定能解决上游播放问题。")
         }
         .navigationTitle("设置与诊断")
         .navigationBarTitleDisplayMode(.inline)
