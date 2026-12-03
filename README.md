@@ -2,6 +2,8 @@
 
 ## v1.0.3 · 同步 openhongguo v1.0.4
 
+- 本次正式发布由包含 `publish-release` 标记的主分支提交触发；构建将上传 CI 验证的 iOS Device Archive 与未签名 SideStore IPA。实机播放仍需用户设备验收。
+
 - SwiftPM 精确依赖升级到自有正式 SDK v1.0.4，并校验该版本 Release XCFramework checksum。
 - 同步 SDK `fallback_api` 编码兼容回退，支持多种兼容编码候选请求并优先 H.264；ByteVC2/VVC-only 模型不再误报为有效画面。
 - 保持 iOS 16.1 最低部署目标、AVPlayer、Range/CENC、播放记录、收藏和现有原生交互。
