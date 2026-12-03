@@ -1,5 +1,15 @@
 # 贝小果 iOS 16.1
 
+## v1.0.2 · 同步 openhongguo v1.0.3
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.0.3，并校验该版本 Release XCFramework checksum。
+- 同步 SDK `fallback_api` 编码兼容回退，支持多种兼容编码候选请求并优先 H.264；ByteVC2/VVC-only 模型不再误报为有效画面。
+- 保持 iOS 16.1 最低部署目标、AVPlayer、Range/CENC、播放记录、收藏和现有原生交互。
+- CI 运行 SDK/业务测试、iOS 16.1 静态 API 门禁、模拟器构建、设备 Archive、未签名 SideStore IPA 结构和 SHA-256 检查。
+- SideStore IPA 仍需用户自己的 Apple Account 重签；CI 不代表真实 iPhone 播放验收。
+
+# 贝小果 iOS 16.1
+
 ## v1.0.1 · 同步 openhongguo v1.0.2
 
 - SwiftPM 精确依赖升级至自有正式 SDK v1.0.2，并校验 Release XCFramework checksum。

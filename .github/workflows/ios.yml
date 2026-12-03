@@ -41,7 +41,7 @@ jobs:
           xcodebuild -project Beixiaoguo.xcodeproj -scheme Beixiaoguo -showBuildSettings -json \
             | python3 scripts/check-xcode-settings.py
 
-      - name: Resolve SDK v1.0.2 and verify SwiftPM checksum
+      - name: Resolve SDK v1.0.3 and verify SwiftPM checksum
         run: xcodebuild -resolvePackageDependencies -project Beixiaoguo.xcodeproj -scheme Beixiaoguo
 
       - name: Unit tests and real anonymous SDK smoke test
@@ -120,4 +120,4 @@ jobs:
           fi
           gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
             --title "贝小果 iOS $TAG（最低 iOS 16.1）" \
-            --notes "iOS 16.1 维护版 v${VERSION}，升级自有 openhongguo v1.0.2。IPA 来自 iOS device Xcode Archive，ZIP/Payload、Bundle ID、显示名称、MinimumOSVersion 和 arm64 已由 CI 校验。当前包未由云端 Apple 证书签名，SideStore 需用用户自己的 Apple Account 重签。CI 结果不代表已在用户 iPhone 实机安装或播放验证。"
+            --notes "iOS 16.1 维护版 v${VERSION}，升级自有 openhongguo v1.0.3。IPA 来自 iOS device Xcode Archive，ZIP/Payload、Bundle ID、显示名称、MinimumOSVersion 和 arm64 已由 CI 校验。当前包未由云端 Apple 证书签名，SideStore 需用用户自己的 Apple Account 重签。CI 结果不代表已在用户 iPhone 实机安装或播放验证。"
