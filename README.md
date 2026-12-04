@@ -1,10 +1,12 @@
+# 贝小果 iOS 16.1
+
 ## v1.0.5 · openhongguo v1.0.6
 
-- SDK 精确依赖升级至自有正式 Release v1.0.6，并由 SwiftPM 校验对应 XCFramework checksum。
-- 详情、排行、弹幕接口采用原生 V5 签名与请求元数据；播放优先尝试 V5 VideoTab，按 SDK 有界规则回退。
-- 保持 iOS 16.1 最低部署目标、现有 AVPlayer、Range/CENC、侧载 IPA、系统功能与本地用户数据行为不变。
-- CI 继续执行 SDK/业务单测、真实匿名服务 smoke test、iOS 模拟器、设备 Archive、未签名 SideStore IPA 结构及 SHA-256 检查。
-- CI 成功不等于目标 iPhone 的真实网络播放、切集或长时间播放已经实机验收。
+- SwiftPM 精确依赖升级至自有正式 SDK v1.0.6，并由 SwiftPM 校验对应 XCFramework checksum。
+- 详情、排行、弹幕采用原生 V5 签名与请求元数据；播放优先尝试 V5 VideoTab，并按 SDK 有界规则回退。
+- 保持 iOS 16.1 最低部署目标、现有 AVPlayer、Range/CENC、SideStore IPA 和本地用户数据行为不变。
+- CI 继续执行 SDK/业务单测、真实匿名服务 smoke test、模拟器构建、设备 Archive、未签名 IPA 结构及 SHA-256 检查。
+- CI 成功不等于真实 iPhone 网络播放、切集或长时间播放已经实机验收。
 
 ## v1.0.4 · openhongguo v1.0.5 与手动匿名设备管理
 
