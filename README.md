@@ -1,5 +1,13 @@
 # 贝小果 iOS 16.1
 
+## v1.0.6 · openhongguo v1.0.8 HEVC DPB 修复（Build 6）
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.0.8，并由 SwiftPM 校验该版本 OpenhongguoCore.xcframework checksum。
+- 同步 HEVC VPS/DPB 感知的 level 归一化修复：level 选择同时考虑画面尺寸、帧率和 VPS 声明的 DPB 容量，避免 1080p 高参考帧流被错误降级。
+- 保留本分支 iOS 16.1 目标和现有播放器 / CENC 实现；不修改 AVPlayer、seek、播放进度及本地用户数据。
+- CI 重新执行 iOS 16.1 API 门禁、Swift 单测和真实匿名 SDK smoke test、模拟器 Release、Device Archive、SideStore IPA 结构与 SHA-256 校验。
+- CI 不替代 iPhone 13 Pro Max / iOS 16.1 真机的 HEVC 播放、音画同步、弹幕和 PiP 验收。
+
 ## v1.0.5 · openhongguo v1.0.6
 
 - SwiftPM 精确依赖升级至自有正式 SDK v1.0.6，并由 SwiftPM 校验对应 XCFramework checksum。

@@ -1,5 +1,10 @@
 # 构建、IPA 与 SideStore
 
+## 当前版本：v1.0.6（Build 6 · iOS 16.1+）
+
+本版同步 openhongguo v1.0.8 HEVC VPS/DPB 感知 level 修复。SwiftPM 锁定精确版本 1.0.8；其 XCFramework checksum 由 SDK Package.swift 校验。真实设备的 HEVC 播放与音画同步仍待实机验收。
+
+
 ## 固定目标
 
 - 最低部署版本：**iOS 16.1**
@@ -7,7 +12,7 @@
 - 显示名称：`贝小果`
 - UI 状态管理：Combine（`ObservableObject`、`@StateObject`），不使用 iOS 17 才提供的 Observation SwiftUI 环境注入。
 - 底部导航：iOS 16 的 `TabView` + `tabItem`。
-- SDK：`xiaobei206/openhongguo` Swift Package 精确固定到 **1.0.0**。
+- SDK：`xiaobei206/openhongguo` Swift Package 精确固定到 **1.0.8**。
 
 ## 本地构建（macOS + Xcode）
 
@@ -41,7 +46,7 @@ CI 没有你的 Apple Account、开发者证书或设备配对材料，因此不
 
 1. 按 SideStore 官方安装文档在 Windows 上完成首次配对/安装流程。初始设置需要电脑端工具和设备配对信息。
 2. iPhone 上安装并打开 SideStore，按其当前说明启用 LocalDevVPN。安装、刷新和导入期间需按 SideStore 文档保持本地 VPN 工作。
-3. 下载 Release 的 `Beixiaoguo-iOS-16.1-v1.0.0.ipa` 到 iPhone“文件”。
+3. 下载 Release 的 `Beixiaoguo-iOS-16.1-v1.0.6.ipa` 到 iPhone“文件”。
 4. SideStore → My Apps → 左上角 “+” → 选择 IPA，确认让 SideStore 导入、签名和安装。
 5. 如系统提示，按“设置 → 通用 → VPN 与设备管理”信任相应开发者。
 

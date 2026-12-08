@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.iOS(.v16), .macOS(.v13)],
     products: [.library(name: "BeixiaoguoCore", targets: ["BeixiaoguoCore"])],
     dependencies: [
-        .package(url: "https://github.com/xiaobei206/openhongguo.git", exact: "1.0.6")
+        .package(url: "https://github.com/xiaobei206/openhongguo.git", exact: "1.0.8")
     ],
     targets: [
         .target(name: "CENC"),
