@@ -1,3 +1,10 @@
+## v1.0.7 · 升级 openhongguo v1.1.0（Build 7 · iOS 16.1+）
+
+- SwiftPM 精确依赖升级到自有正式 SDK v1.1.0（源码 commit `a2f0299e02a2a7a83d2a70de2ba3cff377d3c9a9`），由 SwiftPM 校验 XCFramework checksum。
+- 保留 iOS 16.1 最低部署目标、AVPlayer、CENC/Range 与现有本地用户数据。
+- CI 重新执行 iOS 16.1 API 门禁、Swift 单测、真实匿名 SDK smoke test、模拟器 Release、Device Archive、SideStore IPA 结构与 SHA-256 校验。
+- SideStore IPA 仍需用户 Apple Account 重签；CI 不替代 iPhone 13 Pro Max / iOS 16.1 真机播放验收。
+
 # 贝小果 iOS 16.1
 
 ## v1.0.6 · openhongguo v1.0.8 HEVC DPB 修复（Build 6）
