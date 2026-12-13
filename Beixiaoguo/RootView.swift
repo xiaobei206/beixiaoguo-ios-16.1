@@ -3,7 +3,7 @@ import BeixiaoguoCore
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\\.scenePhase) private var scenePhase
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("beixiaoguo.handoff.receiveEnabled") private var handoffReceiveEnabled = false
     @StateObject private var handoffReceiver = PhoneHandoffReceiver()
     @State private var selectedTab = 0
