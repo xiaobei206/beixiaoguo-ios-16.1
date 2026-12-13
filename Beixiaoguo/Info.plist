@@ -6,6 +6,8 @@
   <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
   <key>ITSAppUsesNonExemptEncryption</key><false/>
   <key>UIBackgroundModes</key><array><string>audio</string></array>
+  <key>NSLocalNetworkUsageDescription</key><string>用于发现同一局域网内的接力设备，并接收或发送剧集、集数和播放进度。</string>
+  <key>NSBonjourServices</key><array><string>_hongguotv._tcp</string><string>_kaixinguo-handoff._tcp</string></array>
   <key>NSAppTransportSecurity</key>
   <dict><key>NSAllowsLocalNetworking</key><true/></dict>
 </dict>

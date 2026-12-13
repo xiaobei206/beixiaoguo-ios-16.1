@@ -119,6 +119,27 @@ public final class AppModel: ObservableObject {
         return try await client.seasons(id)
     }
 
+    /// Resolves the series locally before accepting an incoming playback handoff.
+    public func receiveHandoff(seriesID: String, episode: Int, positionMs: Int64) async -> (Bool, String) {
+        guard !seriesID.isEmpty, seriesID.count <= 256, (1...100_000).contains(episode),
+              (0...86_400_000).contains(positionMs) else { return (false, "接力任务参数无效") }
+        do {
+            async let seriesRequest = fetchSeries(seriesID)
+            async let episodesRequest = fetchEpisodes(seriesID)
+            let (series, episodes) = try await (seriesRequest, episodesRequest)
+            guard let index = episodes.firstIndex(where: { $0.number == episode }) else {
+                return (false, "本机片库中找不到第 \\(episode) 集")
+            }
+            guard episodes[index].playable else { return (false, "第 \\(episode) 集当前不可播放") }
+            await player.play(series: series, episodes: episodes, at: index, resumeAt: Double(positionMs) / 1000.0)
+            appendDiagnostic("收到接力任务：series=\\(seriesID)，episode=\\(episode)，positionMs=\\(positionMs)")
+            return (true, "已接收，正在加载第 \\(episode) 集")
+        } catch {
+            appendDiagnostic("接力任务加载失败：series=\\(seriesID)，episode=\\(episode)，error=\\(error.localizedDescription)")
+            return (false, error.localizedDescription)
+        }
+    }
+
     public func toggleFavorite(_ item: LibraryItem) {
         if let index = favorites.firstIndex(where: { $0.seriesID == item.seriesID }) {
             favorites.remove(at: index)

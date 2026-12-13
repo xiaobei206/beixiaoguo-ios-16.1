@@ -1,3 +1,8 @@
+## v1.0.8 · 接收手机接力播放（Build 8 · iOS 16.1+）
+
+- 设置与诊断新增“接收接力播放”，打开后仅在 App 前台广播 `_kaixinguo-handoff._tcp.`。
+- 收到 protocol v1 后通过本机 openhongguo 重新查询剧集与分集，再恢复指定集数和播放进度；不接受远端媒体 URL 或密钥。
+
 ## v1.0.7 · 升级 openhongguo v1.1.0（Build 7 · iOS 16.1+）
 
 - SwiftPM 精确依赖升级到自有正式 SDK v1.1.0（源码 commit `a2f0299e02a2a7a83d2a70de2ba3cff377d3c9a9`），由 SwiftPM 校验 XCFramework checksum。

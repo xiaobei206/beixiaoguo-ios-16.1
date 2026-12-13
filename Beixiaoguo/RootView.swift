@@ -3,6 +3,9 @@ import BeixiaoguoCore
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\\.scenePhase) private var scenePhase
+    @AppStorage("beixiaoguo.handoff.receiveEnabled") private var handoffReceiveEnabled = false
+    @StateObject private var handoffReceiver = PhoneHandoffReceiver()
     @State private var selectedTab = 0
 
     var body: some View {
@@ -24,6 +27,9 @@ struct RootView: View {
                 .tag(4)
         }
         .tint(.green)
+        .onAppear { syncHandoffReceiver() }
+        .onChange(of: scenePhase) { _ in syncHandoffReceiver() }
+        .onChange(of: handoffReceiveEnabled) { _ in syncHandoffReceiver() }
         .fullScreenCover(isPresented: Binding(
             get: { model.player.isPresented },
             set: { if !$0 { model.player.dismiss() } }
@@ -31,5 +37,17 @@ struct RootView: View {
             PlayerScreen()
                 .environmentObject(model.player)
         }
+    }
+
+    private func syncHandoffReceiver() {
+        handoffReceiver.onPlay = { seriesID, episode, positionMs in
+            Task { @MainActor in
+                let (accepted, message) = await model.receiveHandoff(seriesID: seriesID, episode: episode, positionMs: positionMs)
+                if !accepted { model.lastError = message }
+            }
+        }
+        handoffReceiver.onError = { message in model.lastError = "接力服务启动失败：" + message }
+        if scenePhase == .active && handoffReceiveEnabled { handoffReceiver.start() }
+        else { handoffReceiver.stop() }
     }
 }
