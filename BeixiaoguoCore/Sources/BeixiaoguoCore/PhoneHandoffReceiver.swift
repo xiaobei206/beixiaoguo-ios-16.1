@@ -1,7 +1,6 @@
 import Foundation
 import Network
 import Combine
-import UIKit
 
 @MainActor
 public final class PhoneHandoffReceiver: ObservableObject {
@@ -26,7 +25,7 @@ public final class PhoneHandoffReceiver: ObservableObject {
             let newListener = try NWListener(using: .tcp)
             var txt = NWTXTRecord()
             txt["deviceid"] = deviceID; txt["label"] = "贝小果 iOS 16.1"
-            txt["manufacturer"] = "Apple"; txt["model"] = UIDevice.current.model
+            txt["manufacturer"] = "Apple"; txt["model"] = "iPhone/iPad"
             txt["code"] = shortCode; txt["protocol"] = "1"
             newListener.service = NWListener.Service(name: "Beixiaoguo-\\(shortCode)", type: "_kaixinguo-handoff._tcp", domain: nil, txtRecord: txt)
             newListener.newConnectionHandler = { [weak self] connection in
