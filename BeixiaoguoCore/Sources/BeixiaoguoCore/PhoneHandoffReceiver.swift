@@ -27,7 +27,7 @@ public final class PhoneHandoffReceiver: ObservableObject {
             txt["deviceid"] = deviceID; txt["label"] = "贝小果 iOS 16.1"
             txt["manufacturer"] = "Apple"; txt["model"] = "iPhone/iPad"
             txt["code"] = shortCode; txt["protocol"] = "1"
-            newListener.service = NWListener.Service(name: "Beixiaoguo-\\(shortCode)", type: "_kaixinguo-handoff._tcp", domain: nil, txtRecord: txt)
+            newListener.service = NWListener.Service(name: "Beixiaoguo-\(shortCode)", type: "_kaixinguo-handoff._tcp", domain: nil, txtRecord: txt)
             newListener.newConnectionHandler = { [weak self] connection in
                 connection.start(queue: .main)
                 Task { @MainActor in self?.receive(connection) }
