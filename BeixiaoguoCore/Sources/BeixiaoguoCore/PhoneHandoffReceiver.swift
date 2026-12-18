@@ -1,7 +1,9 @@
 import Foundation
 import Network
 import Combine
+#if canImport(UIKit)
 import UIKit
+#endif
 import Darwin
 
 public typealias PhoneHandoffCompletion = @MainActor (Bool, String) -> Void
@@ -42,6 +44,14 @@ public final class PhoneHandoffReceiver: ObservableObject {
     private let deviceID: String
     private let shortCode: String
     private var recentTransferIDs: [String] = []
+
+    private var currentDeviceType: String {
+        #if canImport(UIKit)
+        return UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone"
+        #else
+        return "phone"
+        #endif
+    }
 
     public init() {
         let defaults = UserDefaults.standard
@@ -118,7 +128,7 @@ public final class PhoneHandoffReceiver: ObservableObject {
     private func handle(_ line: Data, connection: NWConnection) {
         if let transferID = HandoffProtocolV1.parseDeviceInfoRequest(line) {
             let model = HandoffDeviceIdentity.currentModelName
-            let type = UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone"
+            let type = currentDeviceType
             let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
             guard let reply = HandoffProtocolV1.encodeDeviceInfoAck(transferID: transferID, deviceID: deviceID, shortCode: shortCode, displayName: model, manufacturer: "Apple", model: model, deviceType: type, appVersion: version) else {
                 connection.cancel()
@@ -166,7 +176,7 @@ public final class PhoneHandoffReceiver: ObservableObject {
     }
 
     private func sendFailure(_ connection: NWConnection, transferID: String, message: String) {
-        guard let payload = HandoffProtocolV1.encodePlayAck(transferID: transferID, accepted: false, state: "rejected", message: message, deviceID: deviceID, displayName: HandoffDeviceIdentity.currentModelName, deviceType: UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone", request: nil) else {
+        guard let payload = HandoffProtocolV1.encodePlayAck(transferID: transferID, accepted: false, state: "rejected", message: message, deviceID: deviceID, displayName: HandoffDeviceIdentity.currentModelName, deviceType: currentDeviceType, request: nil) else {
             connection.cancel()
             return
         }
@@ -174,7 +184,7 @@ public final class PhoneHandoffReceiver: ObservableObject {
     }
 
     private func sendAck(_ connection: NWConnection, request: HandoffPlayRequestV1, accepted: Bool, state: String, message: String) {
-        guard let payload = HandoffProtocolV1.encodePlayAck(transferID: request.transferID, accepted: accepted, state: state, message: message, deviceID: deviceID, displayName: HandoffDeviceIdentity.currentModelName, deviceType: UIDevice.current.userInterfaceIdiom == .pad ? "tablet" : "phone", request: request) else {
+        guard let payload = HandoffProtocolV1.encodePlayAck(transferID: request.transferID, accepted: accepted, state: state, message: message, deviceID: deviceID, displayName: HandoffDeviceIdentity.currentModelName, deviceType: currentDeviceType, request: request) else {
             connection.cancel()
             return
         }
