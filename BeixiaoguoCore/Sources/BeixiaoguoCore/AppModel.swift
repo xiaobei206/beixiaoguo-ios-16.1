@@ -122,7 +122,7 @@ public final class AppModel: ObservableObject {
     /// Resolves the series locally before accepting an incoming playback handoff.
     public func receiveHandoff(seriesID: String, episode: Int, positionMs: Int64) async -> (Bool, String) {
         guard !seriesID.isEmpty, seriesID.count <= 256, (1...100_000).contains(episode),
-              (0...86_400_000).contains(positionMs) else { return (false, "接力任务参数无效") }
+              (0...HandoffProtocolV1.maxPositionMs).contains(positionMs) else { return (false, "接力任务参数无效") }
         do {
             async let seriesRequest = fetchSeries(seriesID)
             async let episodesRequest = fetchEpisodes(seriesID)
@@ -132,8 +132,18 @@ public final class AppModel: ObservableObject {
             }
             guard episodes[index].playable else { return (false, "第 \(episode) 集当前不可播放") }
             await player.play(series: series, episodes: episodes, at: index, resumeAt: Double(positionMs) / 1000.0)
-            appendDiagnostic("收到接力任务：series=\(seriesID)，episode=\(episode)，positionMs=\(positionMs)")
-            return (true, "已接收，正在加载第 \(episode) 集")
+            for _ in 0..<300 {
+                if player.avPlayer.timeControlStatus == .playing {
+                    appendDiagnostic("接力播放已开始：series=\(seriesID)，episode=\(episode)，positionMs=\(positionMs)")
+                    return (true, "电视已开始播放第 \(episode) 集")
+                }
+                if !player.isLoading, let message = player.errorMessage, !message.isEmpty {
+                    appendDiagnostic("接力播放失败：series=\(seriesID)，episode=\(episode)，error=\(message)")
+                    return (false, message)
+                }
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+            return (false, "播放启动超时，电视未确认开始播放")
         } catch {
             appendDiagnostic("接力任务加载失败：series=\(seriesID)，episode=\(episode)，error=\(error.localizedDescription)")
             return (false, error.localizedDescription)

@@ -40,10 +40,15 @@ struct RootView: View {
     }
 
     private func syncHandoffReceiver() {
-        handoffReceiver.onPlay = { seriesID, episode, positionMs in
+        handoffReceiver.onPlay = { request, completion in
             Task { @MainActor in
-                let (accepted, message) = await model.receiveHandoff(seriesID: seriesID, episode: episode, positionMs: positionMs)
+                let (accepted, message) = await model.receiveHandoff(
+                    seriesID: request.seriesID,
+                    episode: request.episode,
+                    positionMs: request.positionMs
+                )
                 if !accepted { model.lastError = message }
+                completion(accepted, message)
             }
         }
         handoffReceiver.onError = { message in model.lastError = "接力服务启动失败：" + message }
